@@ -1,0 +1,23 @@
+{
+  "name": "express-refresh",
+  "version": "1.0.0",
+  "description": "Just a simple Express/Node refresher curtesy of [Coding2Go](https://www.youtube.com/watch?v=ha_leEpnT30)",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tkdguy85/express-refresher.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/tkdguy85/express-refresher/issues"
+  },
+  "homepage": "https://github.com/tkdguy85/express-refresher#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
