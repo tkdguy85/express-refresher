@@ -12,6 +12,15 @@ app.use(cors({
   ]
 }))
 
+// Middleware setup
+app.use((req, res, next) => {
+  // Just logs visiting the different routes
+  console.log(req.method, req.path)
+
+  // Important to call next so this doesn't get stuck in the middleware
+  next()
+})
+
 // Tell Express to parse the JSON data
 app.use(express.json())
 
