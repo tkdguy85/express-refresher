@@ -9,7 +9,14 @@
   <h1>Defenders of the air</h1>
   <button>Get Fighter</button>
 
+  <form id="contact-form">
+    <input type="text" id="name" placeholder="pilot's callsign"/>
+    <textarea id="message" placeholder="notes"></textarea>
+    <button>Submit</button>
+  </form>
+
   <script>
+    // Button Behaviors
     const heading = document.querySelector('h1')
     const button = document.querySelector('button')
 
@@ -30,6 +37,36 @@
         console.log(err, "what did you break?")
       })
     })
+
+    // Form Behaviors
+    const form = document.getElementById('contact-form')
+    const nameInput = document.getElementById('name')
+    const messageInput = document.getElementById('message')
+
+    // When form is submitted...this runs
+    form.addEventListener('submit', (e) => {
+      e.preventDefault() // Stops browser from reloading
+      
+      const name = nameInput.value 
+      const message = messageInput.value
+
+      // Setting up POST info
+      fetch('http://localhost:3000/fighter-list', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        // Convert to JSON
+        body: JSON.stringify({ name, message })
+      })
+      // Set behaviors
+      .then(response => response.json())
+      .then(data => {
+        console.log('Pilot Info', data)
+      })
+    })
+
+
   </script>
 </body>
 </html>

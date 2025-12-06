@@ -11,6 +11,9 @@ app.use(cors({
   ]
 }))
 
+// Tell Express to parse the JSON data
+app.use(express.json())
+
 app.get('/', (req, res) => {
   // Sets the http request that's visible at localhost:3000
   res.send('This is Express talking now')
@@ -45,6 +48,15 @@ app.get('/fighters/:id', (req, res) => {
 // Peep the button on the FE
 app.get('/fighter-list', (req, res) => {
   res.json({ message: "Fighter list building" })
+})
+
+// POST route for Form
+app.post('/fighter-list', (req, res) => {
+  // Destructing JSON info
+  const { name, message } = req.body
+
+  console.log('Pilot info: ', name, message)
+  res.json({ message: 'Flight request received' })
 })
 
 app.get('/test', (req, res) => {
