@@ -1,5 +1,15 @@
+const cors = require('cors')
 const express = require('express')
 const app = express()
+
+// Using CORS to whitelist domains
+app.use(cors({
+  origin: [
+    // You'd obviously update this to your development URLs
+    'http://127.0.0.1:5500',
+    'http://localhost:5500' // Live Preview's server
+  ]
+}))
 
 app.get('/', (req, res) => {
   // Sets the http request that's visible at localhost:3000
@@ -30,7 +40,12 @@ app.get('/fighters/:id', (req, res) => {
 
   const listedFighter = fighters.find((fighter) => fighter.id === id)
   res.json(listedFighter)
-}) 
+})
+
+// Peep the button on the FE
+app.get('/fighter-list', (req, res) => {
+  res.json({ message: "Fighter list building" })
+})
 
 app.get('/test', (req, res) => {
   res.send('This is a just a test. Please turn back now.')

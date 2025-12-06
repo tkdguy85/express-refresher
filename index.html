@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fighter Profile</title>
+</head>
+<body>
+  <h1>Defenders of the air</h1>
+  <button>Get Fighter</button>
+
+  <script>
+    const heading = document.querySelector('h1')
+    const button = document.querySelector('button')
+
+    button.addEventListener('click', () => {
+      fetch('http://localhost:3000/fighter-list')
+      .then(response => {
+        // Simple error handling
+        if(!response.ok) {
+          throw new Error(`Server error: ${response.status} ${response.statusText}`)
+        }
+        return response.json()
+      })
+      .then(data => {
+        // This will replace the heading with whatever message was set in server.js file
+        heading.textContent = data.message
+      })
+      .catch(err => {
+        console.log(err, "what did you break?")
+      })
+    })
+  </script>
+</body>
+</html>
